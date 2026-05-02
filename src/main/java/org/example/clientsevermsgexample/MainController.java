@@ -230,4 +230,32 @@ public class MainController implements Initializable {
         javafx.application.Platform.runLater(() -> lb122.setText(message + "\n"));
     }
 
+    @FXML
+    void openChatServer(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("server-view.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Chat - User 2 (Server)");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Error opening server chat: " + e.getMessage() + "\n");
+        }
+    }
+
+    @FXML
+    void openChatClient(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("client-view.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Chat - User 1 (Client)");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Error opening client chat: " + e.getMessage() + "\n");
+        }
+    }
+
 }
